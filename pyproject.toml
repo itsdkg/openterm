@@ -1,0 +1,47 @@
+[project]
+name = "openterm"
+version = "0.1.0"
+description = "A free, keyboard-driven market terminal for your laptop: Textual TUI plus a local web view. For research and education."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Dhanush Kalyan Guntaka" }]
+keywords = ["finance", "terminal", "textual", "tui", "fred", "sec-edgar", "yfinance"]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "pandas>=3.1.1",
+    "textual>=8.2.8",
+    "uvicorn[standard]>=0.55.0",
+    "yfinance>=1.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
+
+[project.scripts]
+openterm = "openterm.cli:main"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF005", "RUF012", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`:DeprecationWarning"]
