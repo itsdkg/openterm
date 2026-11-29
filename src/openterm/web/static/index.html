@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openterm</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">openterm</span>
+    <span id="mode" class="muted">delayed data</span>
+    <span class="muted disclaimer">For research and education. Not investment advice.</span>
+    <span id="clock" class="sand"></span>
+  </header>
+
+  <form id="cmdform" class="cmdbar" autocomplete="off">
+    <span class="prompt">&gt;</span>
+    <input id="cmd" list="completions" spellcheck="false" autofocus
+           placeholder="AAPL DES   AAPL GP 6M   CMP AAPL MSFT NVDA   WEI   CRV   HELP">
+    <datalist id="completions"></datalist>
+    <nav class="quick">
+      <button type="button" data-cmd="WEI">WEI</button>
+      <button type="button" data-cmd="FX">FX</button>
+      <button type="button" data-cmd="CRV">CRV</button>
+      <button type="button" data-cmd="WATCH">WATCH</button>
+      <button type="button" data-cmd="HELP">HELP</button>
+    </nav>
+  </form>
+
+  <main class="layout">
+    <aside class="rail">
+      <h2>Watchlist</h2>
+      <table id="rail"></table>
+      <p class="muted small" id="railnote"></p>
+    </aside>
+    <section id="view" class="view" aria-live="polite"></section>
+  </main>
+
+  <footer class="status"><span id="status" class="muted">ready</span></footer>
+  <script src="/static/charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

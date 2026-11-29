@@ -1,0 +1,47 @@
+/* openterm "harbor" theme */
+Screen {
+    background: #0b1220;
+    color: #d7dde8;
+}
+
+#topbar {
+    height: 1;
+    background: #111a2e;
+}
+
+#cmd {
+    margin: 0 0;
+    border: tall #24324f;
+    background: #111a2e;
+    color: #f0b86e;
+}
+
+#cmd:focus {
+    border: tall #5eead4;
+}
+
+#main {
+    height: 1fr;
+}
+
+#rail {
+    height: 100%;
+    width: 31;
+    padding: 0 1;
+    background: #111a2e;
+    border-right: solid #24324f;
+}
+
+#body {
+    padding: 0 1;
+    scrollbar-color: #24324f;
+}
+
+#status {
+    height: 1;
+    background: #111a2e;
+}
+
+Footer {
+    background: #111a2e;
+}
