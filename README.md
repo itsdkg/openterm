@@ -62,7 +62,7 @@ Tickers use Yahoo symbols: `BRK-B`, `^GSPC`, `EURUSD=X`, `BTC-USD`, `NESN.SW`.
 
 ## Screenshots
 
-All screenshots are real output from 2026-11-29 (markets closed, so prices are the 2026-11-27 close). The TUI images are Textual's own SVG export; the web images are headless Chrome. Regenerate them with `scripts/screenshots.py`.
+All screenshots are real openterm output from 2026-11-29 in demo mode: prices, quotes and company descriptions are synthetic (no Yahoo data is redistributed); fundamentals come from public SEC filings and the yield curve from Treasury.gov. The TUI images are Textual's own SVG export; the web images are headless Chrome. Regenerate them with `scripts/screenshots.py` (set `OPENTERM_DEMO=1` to match).
 
 | Terminal UI | |
 | --- | --- |
@@ -162,7 +162,7 @@ Environment variables: `OPENTERM_HOME`, `OPENTERM_OFFLINE=1`, `OPENTERM_DEMO=1` 
 uv sync
 uv run pytest           # offline, uses src/openterm/fixtures
 uv run ruff check . && uv run ruff format --check .
-uv run python scripts/screenshots.py tui     # writes docs/tui-*.svg (live data)
+OPENTERM_DEMO=1 uv run python scripts/screenshots.py tui     # writes docs/tui-*.svg (demo data)
 uv run openterm web &   # then:
 uv run python scripts/screenshots.py web     # writes docs/web-*.png (needs Google Chrome)
 ```
